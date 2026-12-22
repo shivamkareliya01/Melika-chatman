@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MortgageCalculator } from "@/components/forms/MortgageCalculator";
-import { MarketCharts } from "@/components/home/MarketCharts";
+import { LazyMarketCharts } from "@/components/home/LazyMarketCharts";
 import { MarketGlance } from "@/components/home/MarketGlance";
 import { ConsultationCta } from "@/components/site/ConsultationCta";
 import { PageIntro } from "@/components/site/PageIntro";
@@ -33,7 +33,8 @@ function MarketPage() {
         image={pageImages.market}
         title={
           <>
-            The {site.city} market, <span className="serif-accent font-normal text-champagne-deep">made simple.</span>
+            The {site.city} market,{" "}
+            <span className="serif-accent font-normal text-champagne-deep">made simple.</span>
           </>
         }
         intro="Every figure on this page is sample data that shows how market reporting will look once a live source is connected."
@@ -44,7 +45,7 @@ function MarketPage() {
       <section className="section-y" aria-label="Market charts">
         <div className="container-site">
           <div className="rounded-[28px] bg-ivory p-4 md:p-6">
-            <MarketCharts />
+            <LazyMarketCharts />
           </div>
         </div>
       </section>

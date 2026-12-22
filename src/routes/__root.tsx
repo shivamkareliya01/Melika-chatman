@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { site } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -84,10 +85,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Melika Chatman | The Fit and Savvy Realtor in Oklahoma City" },
-      { name: "description", content: "Explore homes and neighborhoods in the Oklahoma City area and book a consultation with Melika Chatman of eXp Realty and The Alma Group." },
+      {
+        name: "description",
+        content:
+          "Explore homes and neighborhoods in the Oklahoma City area and book a consultation with Melika Chatman of eXp Realty and The Alma Group.",
+      },
       { name: "author", content: "Melika Chatman" },
       { property: "og:title", content: "Melika Chatman | The Fit and Savvy Realtor" },
-      { property: "og:description", content: "Explore homes and neighborhoods in the Oklahoma City area and book a consultation with Melika Chatman." },
+      {
+        property: "og:description",
+        content:
+          "Explore homes and neighborhoods in the Oklahoma City area and book a consultation with Melika Chatman.",
+      },
+      ...(site.launched ? [] : [{ name: "robots", content: "noindex" }]),
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

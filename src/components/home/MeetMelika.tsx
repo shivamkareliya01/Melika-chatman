@@ -14,16 +14,19 @@ export function MeetMelika({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2"
       <Reveal delay={0.1}>
         <p className="eyebrow mb-4 text-champagne-deep">Meet {site.agentFirstName}</p>
         <Heading className="type-section">
-          Hi, I'm {site.agentFirstName}. <span className="serif-accent font-normal text-champagne-deep">I help you find what fits.</span>
+          Hi, I'm {site.agentFirstName}.{" "}
+          <span className="serif-accent font-normal text-champagne-deep">
+            I help you find what fits.
+          </span>
         </Heading>
         <div className="mt-7 space-y-5 text-muted-foreground">
           <p>
-            Buying or selling a home is a big decision, and it should feel clear rather than rushed. I start by
-            listening: what you need, what you can do without, and what the numbers say.
+            Buying or selling a home is a big decision, and it should feel clear rather than rushed.
+            I start by listening: what you need, what you can do without, and what the numbers say.
           </p>
           <p>
-            From there I guide you step by step, from the first search to the day you get your keys. You'll always
-            know where things stand and what comes next.
+            From there I guide you step by step, from the first search to the day you get your keys.
+            You'll always know where things stand and what comes next.
           </p>
           <p className="text-sm">Draft bio. {site.agentFirstName}'s own words go here.</p>
         </div>
@@ -38,9 +41,7 @@ export function MeetMelika({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2"
           </div>
         </dl>
         <Button asChild size="lg" className="mt-10">
-          <Link to="/" hash="consultation">
-            Book a Consultation
-          </Link>
+          <Link to="/book">Book a Consultation</Link>
         </Button>
       </Reveal>
     </div>

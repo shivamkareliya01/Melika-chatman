@@ -1,19 +1,20 @@
 import { Link } from "@tanstack/react-router";
-import { site } from "@/lib/site";
+import { isSet, site } from "@/lib/site";
+import { ContactList } from "./ContactList";
 
 const LINKS = [
   { to: "/homes", label: "Homes" },
   { to: "/neighborhoods", label: "Neighborhoods" },
   { to: "/market", label: "Market" },
   { to: "/about", label: "About" },
+  { to: "/saved", label: "Saved homes" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 
 const LEGAL: { label: string; text: string }[] = [
   { label: "License", text: site.legal.license },
   { label: "Brokerage disclosure", text: site.legal.brokerageDisclosure },
   { label: "MLS notice", text: site.legal.mlsNotice },
-  { label: "Privacy policy", text: site.legal.privacy },
-  { label: "Terms", text: site.legal.terms },
   { label: "Equal Housing Opportunity", text: site.legal.equalHousing },
 ];
 
@@ -45,7 +46,11 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <Link to="/" hash="consultation" className="underline-offset-4 hover:underline">
+                <Link
+                  to="/book"
+                  onClick={() => window.scrollTo({ top: 0 })}
+                  className="underline-offset-4 hover:underline"
+                >
                   Book a consultation
                 </Link>
               </li>
@@ -54,18 +59,27 @@ export function Footer() {
 
           <div>
             <p className="eyebrow text-muted-foreground">Contact</p>
-            <ul className="mt-5 space-y-3 text-[0.9375rem]">
-              <li>{site.contact.phone}</li>
-              <li>{site.contact.email}</li>
-              <li>{site.contact.office}</li>
-            </ul>
+            <ContactList className="mt-5 text-[0.9375rem]" />
           </div>
 
           <div>
             <p className="eyebrow text-muted-foreground">Follow</p>
             <ul className="mt-5 space-y-3 text-[0.9375rem]">
-              {site.social.map((name) => (
-                <li key={name}>[{name} link]</li>
+              {site.social.map(({ name, url }) => (
+                <li key={name}>
+                  {isSet(url) ? (
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {name}
+                    </a>
+                  ) : (
+                    `[${name} link]`
+                  )}
+                </li>
               ))}
             </ul>
           </div>
@@ -80,9 +94,18 @@ export function Footer() {
           ))}
         </dl>
 
-        <p className="mt-10 text-sm text-muted-foreground">
-          Listings and market figures on this site are samples for illustration and are not offers of real
-          property. © {site.agentName}.
+        <p className="mt-10 flex gap-6 text-sm font-semibold">
+          <Link to="/privacy" className="underline-offset-4 hover:underline">
+            Privacy policy
+          </Link>
+          <Link to="/terms" className="underline-offset-4 hover:underline">
+            Terms of use
+          </Link>
+        </p>
+
+        <p className="mt-4 text-sm text-muted-foreground">
+          Listings and market figures on this site are samples for illustration and are not offers
+          of real property. © {site.agentName}.
         </p>
       </div>
     </footer>

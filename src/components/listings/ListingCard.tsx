@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Play } from "lucide-react";
 import type { Listing } from "@/data/listings";
 import { formatBaths, formatNumber, formatPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -6,7 +7,12 @@ import { SaveButton } from "./SaveButton";
 
 export function ListingFacts({ listing, className }: { listing: Listing; className?: string }) {
   return (
-    <ul className={cn("flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.9375rem] text-muted-foreground", className)}>
+    <ul
+      className={cn(
+        "flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.9375rem] text-muted-foreground",
+        className,
+      )}
+    >
       <li>
         <span className="font-semibold text-foreground">{listing.beds}</span> beds
       </li>
@@ -69,6 +75,9 @@ export function ListingCard({
         </h3>
         <p className="mt-1 text-[0.9375rem] text-muted-foreground">
           {listing.areaName} · {listing.type}
+        </p>
+        <p className="mt-auto flex items-center gap-2 pt-4 text-sm font-semibold text-champagne-deep">
+          <Play className="size-3.5" aria-hidden="true" /> Home tour available
         </p>
       </div>
     </article>

@@ -10,7 +10,15 @@ import { HeroSearch } from "./HeroSearch";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-function RevealLine({ children, delay, reduce }: { children: React.ReactNode; delay: number; reduce: boolean }) {
+function RevealLine({
+  children,
+  delay,
+  reduce,
+}: {
+  children: React.ReactNode;
+  delay: number;
+  reduce: boolean;
+}) {
   if (reduce) return <span className="block">{children}</span>;
   return (
     <span className="block overflow-hidden pb-[0.08em]">
@@ -32,8 +40,34 @@ export function Hero() {
   const [showVideo, setShowVideo] = useState(false);
   const [playing, setPlaying] = useState(true);
 
-  // The clip only loads after hydration, and never for visitors who prefer reduced motion.
-  useEffect(() => setShowVideo(!reduce), [reduce]);
+  // The clip waits until the page has loaded. Phones, data savers and visitors who
+  // prefer reduced motion keep the photo.
+  useEffect(() => {
+    const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (reduce || saveData || !window.matchMedia("(min-width: 768px)").matches) {
+      setShowVideo(false);
+      return;
+    }
+    const start = () => setShowVideo(true);
+    if (document.readyState === "complete") {
+      start();
+      return;
+    }
+    window.addEventListener("load", start, { once: true });
+    return () => window.removeEventListener("load", start);
+  }, [reduce]);
+
+  // Decoding video off screen makes scrolling stutter.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !playing) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) void video.play().catch(() => {});
+      else video.pause();
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [showVideo, playing]);
 
   const toggle = () => {
     const video = videoRef.current;
@@ -101,14 +135,17 @@ export function Hero() {
                 in <span className="serif-accent font-normal">{site.city}.</span>
               </RevealLine>
             </h1>
-            <motion.p className="mt-6 max-w-xl text-lg text-background/90 md:text-xl" {...fade(0.4)}>
+            <motion.p
+              className="mt-6 max-w-xl text-lg text-background/90 md:text-xl"
+              {...fade(0.4)}
+            >
               Smart guidance for buying and selling, from search to keys.
             </motion.p>
           </div>
 
           <motion.aside
             aria-label={`Talk to ${site.agentFirstName}`}
-            className="hidden rounded-[24px] bg-background/95 p-5 text-foreground backdrop-blur-md lg:block"
+            className="hidden rounded-[24px] bg-background/95 p-5 text-foreground lg:block"
             {...fade(0.55)}
           >
             <div className="flex items-center gap-4">
@@ -121,9 +158,7 @@ export function Hero() {
               </div>
             </div>
             <Button asChild className="mt-5 w-full">
-              <Link to="/" hash="consultation">
-                Talk to {site.agentFirstName}
-              </Link>
+              <Link to="/book">Talk to {site.agentFirstName}</Link>
             </Button>
           </motion.aside>
         </div>
@@ -143,9 +178,7 @@ export function Hero() {
             <p className="mt-0.5 truncate text-sm text-muted-foreground">{site.brokerage}</p>
           </div>
           <Button asChild size="sm" className="shrink-0">
-            <Link to="/" hash="consultation">
-              Talk to {site.agentFirstName}
-            </Link>
+            <Link to="/book">Talk to {site.agentFirstName}</Link>
           </Button>
         </motion.aside>
       </div>
@@ -155,9 +188,13 @@ export function Hero() {
           type="button"
           onClick={toggle}
           aria-label={playing ? "Pause background video" : "Play background video"}
-          className="absolute right-5 bottom-16 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-background/40 bg-navy/40 text-background backdrop-blur-sm transition-colors duration-300 hover:border-background md:right-8"
+          className="absolute right-5 bottom-16 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-background/40 bg-navy/40 text-background transition-colors duration-300 hover:border-background md:right-8"
         >
-          {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
+          {playing ? (
+            <Pause className="size-4" aria-hidden="true" />
+          ) : (
+            <Play className="size-4" aria-hidden="true" />
+          )}
         </button>
       ) : null}
     </section>

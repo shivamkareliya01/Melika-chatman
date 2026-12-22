@@ -1,11 +1,19 @@
 import { useMutation } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { submitLead } from "@/lib/leads.functions";
-import { consultationSchema, contactSchema, DAYS, INTENTS, TIMES } from "@/lib/leads.schema";
+import {
+  consultationSchema,
+  contactSchema,
+  DAYS,
+  INTENTS,
+  RATE_LIMIT_MESSAGE,
+  TIMES,
+} from "@/lib/leads.schema";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { ChoiceGroup, FormNote, Honeypot, TextAreaField, TextField } from "./fields";
@@ -86,7 +94,8 @@ export function ConsultationForm() {
       if (!parsed.success) {
         for (const issue of parsed.error.issues) {
           const key = issue.path[0];
-          if (typeof key === "string" && !(key in next)) next[key as keyof FormState] = issue.message;
+          if (typeof key === "string" && !(key in next))
+            next[key as keyof FormState] = issue.message;
         }
       }
     }
@@ -116,15 +125,24 @@ export function ConsultationForm() {
 
   if (done) {
     return (
-      <div className="rounded-[28px] border border-navy-foreground/15 p-8 md:p-12" role="status" aria-live="polite">
+      <div
+        className="rounded-[28px] border border-navy-foreground/15 p-8 md:p-12"
+        role="status"
+        aria-live="polite"
+      >
         <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-champagne text-navy">
           <Check className="size-6" aria-hidden="true" />
         </span>
-        <h3 ref={headingRef} tabIndex={-1} className="mt-8 text-3xl font-bold tracking-tight text-navy-foreground focus-visible:outline-hidden">
+        <h3
+          ref={headingRef}
+          tabIndex={-1}
+          className="mt-8 text-3xl font-bold tracking-tight text-navy-foreground focus-visible:outline-hidden"
+        >
           Thank you, {form.fullName.trim().split(" ")[0]}.
         </h3>
         <p className="mt-4 max-w-md text-navy-muted">
-          Your request is in. {site.agentFirstName} will reach out at {form.email.trim()} to set up your consultation.
+          Your request is in. {site.agentFirstName} will reach out at {form.email.trim()} to set up
+          your consultation.
         </p>
         <Button
           type="button"
@@ -144,7 +162,11 @@ export function ConsultationForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative rounded-[28px] border border-navy-foreground/15 p-6 md:p-10">
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="relative rounded-[28px] border border-navy-foreground/15 p-6 md:p-10"
+    >
       <Honeypot value={form.website} onChange={(value) => set("website", value)} />
 
       <ol className="mb-10 grid grid-cols-3 gap-3" aria-label="Progress">
@@ -156,7 +178,12 @@ export function ConsultationForm() {
                 index <= step ? "bg-champagne" : "bg-navy-foreground/20",
               )}
             />
-            <span className={cn("mt-3 block text-xs font-semibold tracking-wide", index === step ? "text-navy-foreground" : "text-navy-muted")}>
+            <span
+              className={cn(
+                "mt-3 block text-xs font-semibold tracking-wide",
+                index === step ? "text-navy-foreground" : "text-navy-muted",
+              )}
+            >
               <span className="serif-accent mr-1.5 text-sm text-champagne">{index + 1}</span>
               <span className="max-sm:sr-only">{label}</span>
             </span>
@@ -164,8 +191,16 @@ export function ConsultationForm() {
         ))}
       </ol>
 
-      <h3 ref={headingRef} tabIndex={-1} className="text-2xl font-bold tracking-tight text-navy-foreground focus-visible:outline-hidden md:text-3xl">
-        {step === 0 ? "What brings you here?" : step === 1 ? "When suits you best?" : "How can Melika reach you?"}
+      <h3
+        ref={headingRef}
+        tabIndex={-1}
+        className="text-2xl font-bold tracking-tight text-navy-foreground focus-visible:outline-hidden md:text-3xl"
+      >
+        {step === 0
+          ? "What brings you here?"
+          : step === 1
+            ? "When suits you best?"
+            : "How can Melika reach you?"}
       </h3>
       <p className="mt-2 text-sm text-navy-muted">
         Step {step + 1} of {STEPS.length}
@@ -263,6 +298,13 @@ export function ConsultationForm() {
                 onChange={(e) => set("message", e.target.value)}
                 error={errors.message}
               />
+              <p className="text-sm text-navy-muted">
+                Your details are used to reply to you. See the{" "}
+                <Link to="/privacy" className="underline underline-offset-4">
+                  privacy policy
+                </Link>
+                .
+              </p>
             </>
           ) : null}
         </motion.div>
@@ -270,13 +312,20 @@ export function ConsultationForm() {
 
       {mutation.isError ? (
         <p role="alert" className="mt-6 text-sm font-medium text-champagne">
-          Your request didn't go through. Please try again in a moment.
+          {mutation.error.message === RATE_LIMIT_MESSAGE
+            ? RATE_LIMIT_MESSAGE
+            : "Your request didn't go through. Please try again in a moment."}
         </p>
       ) : null}
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
         {step > 0 ? (
-          <Button type="button" variant="outline-light" onClick={() => goTo(step - 1)} disabled={mutation.isPending}>
+          <Button
+            type="button"
+            variant="outline-light"
+            onClick={() => goTo(step - 1)}
+            disabled={mutation.isPending}
+          >
             <ArrowLeft aria-hidden="true" /> Back
           </Button>
         ) : (

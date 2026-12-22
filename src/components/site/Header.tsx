@@ -1,8 +1,9 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Heart, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useSavedHomes } from "@/hooks/use-saved-homes";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -11,6 +12,7 @@ const NAV = [
   { to: "/neighborhoods", label: "Neighborhoods" },
   { to: "/market", label: "Market" },
   { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 
 export function Header() {
@@ -18,6 +20,7 @@ export function Header() {
   const overHero = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const savedCount = useSavedHomes().saved.length;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -35,12 +38,16 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,color] duration-500",
         solid
-          ? "border-b border-border/70 bg-background/80 text-foreground backdrop-blur-xl"
+          ? "border-b border-border/70 bg-background/97 text-foreground"
           : "border-b border-transparent bg-transparent text-background",
       )}
     >
       <div className="container-site flex h-18 items-center justify-between gap-6 md:h-20">
-        <Link to="/" className="text-lg font-bold tracking-tight md:text-xl" aria-label={`${site.agentName}, home`}>
+        <Link
+          to="/"
+          className="text-lg font-bold tracking-tight md:text-xl"
+          aria-label={`${site.agentName}, home`}
+        >
           {site.agentName}
         </Link>
 
@@ -57,8 +64,20 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            to="/saved"
+            aria-label={`Saved homes (${savedCount})`}
+            className="relative inline-flex h-11 w-11 items-center justify-center rounded-full"
+          >
+            <Heart className="size-5" aria-hidden="true" />
+            {savedCount > 0 ? (
+              <span className="absolute top-0.5 right-0 min-w-4.5 rounded-full bg-champagne px-1 text-center text-[0.6875rem] font-bold text-navy">
+                {savedCount}
+              </span>
+            ) : null}
+          </Link>
           <Button asChild variant={solid ? "default" : "light"} className="hidden sm:inline-flex">
-            <Link to="/" hash="consultation">
+            <Link to="/book" onClick={() => window.scrollTo({ top: 0 })}>
               Book a Consultation
             </Link>
           </Button>
@@ -69,7 +88,9 @@ export function Header() {
                 type="button"
                 className={cn(
                   "inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-300 lg:hidden",
-                  solid ? "border-input hover:border-foreground" : "border-background/40 hover:border-background",
+                  solid
+                    ? "border-input hover:border-foreground"
+                    : "border-background/40 hover:border-background",
                 )}
                 aria-label="Open menu"
               >
@@ -82,7 +103,9 @@ export function Header() {
                 aria-describedby={undefined}
               >
                 <div className="container-site flex h-18 items-center justify-between">
-                  <Dialog.Title className="text-lg font-bold tracking-tight">{site.agentName}</Dialog.Title>
+                  <Dialog.Title className="text-lg font-bold tracking-tight">
+                    {site.agentName}
+                  </Dialog.Title>
                   <Dialog.Close asChild>
                     <button
                       type="button"
@@ -93,7 +116,10 @@ export function Header() {
                     </button>
                   </Dialog.Close>
                 </div>
-                <nav aria-label="Mobile" className="container-site flex flex-1 flex-col justify-center gap-2 pb-10">
+                <nav
+                  aria-label="Mobile"
+                  className="container-site flex flex-1 flex-col justify-center gap-2 pb-10"
+                >
                   {NAV.map((item, index) => (
                     <Link
                       key={item.to}
@@ -106,7 +132,13 @@ export function Header() {
                     </Link>
                   ))}
                   <Button asChild variant="light" size="lg" className="mt-10 w-full">
-                    <Link to="/" hash="consultation" onClick={() => setOpen(false)}>
+                    <Link
+                      to="/book"
+                      onClick={() => {
+                        setOpen(false);
+                        window.scrollTo({ top: 0 });
+                      }}
+                    >
                       Book a Consultation
                     </Link>
                   </Button>

@@ -4,7 +4,7 @@ import { MortgageCalculator } from "@/components/forms/MortgageCalculator";
 import { AreaTiles } from "@/components/home/AreaTiles";
 import { Consultation } from "@/components/home/Consultation";
 import { Hero } from "@/components/home/Hero";
-import { MarketCharts } from "@/components/home/MarketCharts";
+import { LazyMarketCharts } from "@/components/home/LazyMarketCharts";
 import { MarketGlance } from "@/components/home/MarketGlance";
 import { MeetMelika } from "@/components/home/MeetMelika";
 import { Method } from "@/components/home/Method";
@@ -56,7 +56,10 @@ function Index() {
               eyebrow="Featured homes"
               title={
                 <span id="featured-title">
-                  Homes worth <span className="serif-accent font-normal text-champagne-deep">a closer look.</span>
+                  Homes worth{" "}
+                  <span className="serif-accent font-normal text-champagne-deep">
+                    a closer look.
+                  </span>
                 </span>
               }
               aside={
@@ -79,7 +82,10 @@ function Index() {
               eyebrow="Find your area"
               title={
                 <span id="areas-title">
-                  Five places, <span className="serif-accent font-normal text-champagne-deep">each its own.</span>
+                  Five places,{" "}
+                  <span className="serif-accent font-normal text-champagne-deep">
+                    each its own.
+                  </span>
                 </span>
               }
               intro={`From brick streets near downtown to open sky out west, get to know ${site.metro}.`}
@@ -103,7 +109,8 @@ function Index() {
               eyebrow="Market snapshot"
               title={
                 <span id="snapshot-title">
-                  The numbers, <span className="serif-accent font-normal text-champagne-deep">made simple.</span>
+                  The numbers,{" "}
+                  <span className="serif-accent font-normal text-champagne-deep">made simple.</span>
                 </span>
               }
               intro="A quick read on prices, property types and where listings sit."
@@ -116,7 +123,7 @@ function Index() {
               }
             />
             <Reveal className="mt-12 lg:mt-16">
-              <MarketCharts />
+              <LazyMarketCharts />
             </Reveal>
           </div>
         </section>
@@ -127,7 +134,10 @@ function Index() {
               eyebrow="Neighborhood guide"
               title={
                 <span id="guide-title">
-                  What's nearby, <span className="serif-accent font-normal text-champagne-deep">area by area.</span>
+                  What's nearby,{" "}
+                  <span className="serif-accent font-normal text-champagne-deep">
+                    area by area.
+                  </span>
                 </span>
               }
               intro="Parks, cafes, commutes and everyday amenities in each part of the metro."
@@ -152,7 +162,10 @@ function Index() {
               eyebrow="Buyer tools"
               title={
                 <span id="tools-title">
-                  Know your numbers <span className="serif-accent font-normal text-champagne-deep">before you tour.</span>
+                  Know your numbers{" "}
+                  <span className="serif-accent font-normal text-champagne-deep">
+                    before you tour.
+                  </span>
                 </span>
               }
               intro="Adjust the price, down payment and rate to see an estimated monthly payment."

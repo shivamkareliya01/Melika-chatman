@@ -1,10 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { submitLead } from "@/lib/leads.functions";
-import { DAYS, TIMES, tourSchema } from "@/lib/leads.schema";
+import { DAYS, RATE_LIMIT_MESSAGE, TIMES, tourSchema } from "@/lib/leads.schema";
 import { site } from "@/lib/site";
 import { ChoiceGroup, Honeypot, TextAreaField, TextField } from "./fields";
 
@@ -20,7 +21,15 @@ interface State {
   message: string;
   website: string;
 }
-const EMPTY: State = { preferredDay: "", preferredTime: "", fullName: "", email: "", phone: "", message: "", website: "" };
+const EMPTY: State = {
+  preferredDay: "",
+  preferredTime: "",
+  fullName: "",
+  email: "",
+  phone: "",
+  message: "",
+  website: "",
+};
 type Errors = Partial<Record<keyof State, string>>;
 
 export function TourForm({ listingId, listingTitle }: { listingId: string; listingTitle: string }) {
@@ -46,7 +55,8 @@ export function TourForm({ listingId, listingTitle }: { listingId: string; listi
       const next: Errors = {};
       for (const issue of parsed.error.issues) {
         const key = issue.path[0];
-        if (typeof key === "string" && key in form && !(key in next)) next[key as keyof State] = issue.message;
+        if (typeof key === "string" && key in form && !(key in next))
+          next[key as keyof State] = issue.message;
       }
       setErrors(next);
       return;
@@ -87,15 +97,59 @@ export function TourForm({ listingId, listingTitle }: { listingId: string; listi
         onChange={(value) => set("preferredTime", value)}
         error={errors.preferredTime}
       />
-      <TextField label="Full name" name="fullName" autoComplete="name" maxLength={100} value={form.fullName} onChange={(e) => set("fullName", e.target.value)} error={errors.fullName} />
-      <TextField label="Email" name="email" type="email" autoComplete="email" maxLength={255} value={form.email} onChange={(e) => set("email", e.target.value)} error={errors.email} />
-      <TextField label="Phone" hint="Optional" name="phone" type="tel" autoComplete="tel" maxLength={30} value={form.phone} onChange={(e) => set("phone", e.target.value)} error={errors.phone} />
-      <TextAreaField label="Questions about this home?" hint="Optional" name="message" maxLength={1000} value={form.message} onChange={(e) => set("message", e.target.value)} error={errors.message} />
+      <TextField
+        label="Full name"
+        name="fullName"
+        autoComplete="name"
+        maxLength={100}
+        value={form.fullName}
+        onChange={(e) => set("fullName", e.target.value)}
+        error={errors.fullName}
+      />
+      <TextField
+        label="Email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        maxLength={255}
+        value={form.email}
+        onChange={(e) => set("email", e.target.value)}
+        error={errors.email}
+      />
+      <TextField
+        label="Phone"
+        hint="Optional"
+        name="phone"
+        type="tel"
+        autoComplete="tel"
+        maxLength={30}
+        value={form.phone}
+        onChange={(e) => set("phone", e.target.value)}
+        error={errors.phone}
+      />
+      <TextAreaField
+        label="Questions about this home?"
+        hint="Optional"
+        name="message"
+        maxLength={1000}
+        value={form.message}
+        onChange={(e) => set("message", e.target.value)}
+        error={errors.message}
+      />
       {mutation.isError ? (
         <p role="alert" className="text-sm font-medium text-destructive">
-          Your request didn't go through. Please try again in a moment.
+          {mutation.error.message === RATE_LIMIT_MESSAGE
+            ? RATE_LIMIT_MESSAGE
+            : "Your request didn't go through. Please try again in a moment."}
         </p>
       ) : null}
+      <p className="text-sm text-muted-foreground">
+        Your details are used to reply to you. See the{" "}
+        <Link to="/privacy" className="underline underline-offset-4">
+          privacy policy
+        </Link>
+        .
+      </p>
       <Button type="submit" size="lg" className="w-full" disabled={mutation.isPending}>
         {mutation.isPending ? "Sending..." : "Request a Tour"}
       </Button>

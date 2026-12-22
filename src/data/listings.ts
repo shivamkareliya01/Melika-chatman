@@ -6,7 +6,7 @@
  * MLS / IDX feed that returns the same `Listing` shape — no page or component
  * needs to change.
  */
-import { homeImages, interiorImages } from "./images";
+import { homeImages } from "./images";
 
 export const PROPERTY_TYPES = ["House", "Townhome", "Condo", "New build"] as const;
 export type PropertyType = (typeof PROPERTY_TYPES)[number];
@@ -14,6 +14,7 @@ export type PropertyType = (typeof PROPERTY_TYPES)[number];
 export interface ListingPhoto {
   src: string;
   alt: string;
+  room: string;
 }
 
 export interface Listing {
@@ -38,12 +39,95 @@ export interface Listing {
   featured: boolean;
 }
 
-const interiors = (label: string): ListingPhoto[] => [
-  { src: interiorImages.living, alt: `Living room of the ${label} with a stone fireplace and tall windows` },
-  { src: interiorImages.kitchen, alt: `Kitchen of the ${label} with a large island and brass pendant lights` },
-  { src: interiorImages.bedroom, alt: `Primary bedroom of the ${label} with a garden-view window` },
-  { src: interiorImages.bath, alt: `Primary bathroom of the ${label} with a freestanding tub and glass shower` },
-];
+const ROOMS = [
+  { file: "living", label: "Living room" },
+  { file: "kitchen", label: "Kitchen" },
+  { file: "bedroom", label: "Bedroom" },
+  { file: "bath", label: "Bathroom" },
+] as const;
+
+const interiors = (id: string): ListingPhoto[] =>
+  ROOMS.map((room, index) => ({
+    src: `/media/tours/${id}-${room.file}.webp`,
+    alt: roomAlts[id]?.[index] ?? room.label,
+    room: room.label,
+  }));
+
+/** Illustrative room photos, one set per home, in ROOMS order. */
+const roomAlts: Record<string, [string, string, string, string]> = {
+  "modern-farmhouse-edmond": [
+    "Living room with a fireplace, patterned armchairs and a white sofa",
+    "White shaker kitchen with a farmhouse sink and subway tile",
+    "Vaulted grey bedroom with skylights and a balcony door",
+    "White-tiled bathroom with a freestanding tub under a window",
+  ],
+  "craftsman-bungalow-paseo": [
+    "Sitting room with built-in bookshelves around a fireplace",
+    "Kitchen with blue open shelving and an exposed brick wall",
+    "Bedroom with floral bedding and French doors to a balcony",
+    "Bathroom with an oval mirror and herringbone tiled shower",
+  ],
+  "traditional-brick-edmond": [
+    "Great room with a stone fireplace and timber ceiling beams",
+    "Cream kitchen with pendant lights and a granite island",
+    "Primary bedroom in warm gold with paired bedside lamps",
+    "Double vanity with wood-framed mirrors and wall sconces",
+  ],
+  "urban-townhome-midtown": [
+    "Living room with a tall window wall and a dark sectional sofa",
+    "Kitchen with wood-grain cabinets and a white island with stools",
+    "Bedroom with navy bedding beside a large city window",
+    "Dark-walled bathroom with a raised tub and round lit mirrors",
+  ],
+  "lakeside-contemporary-hefner": [
+    "Open living room with a sunken seating area facing the water",
+    "Open-plan kitchen and dining area leading out to the terrace",
+    "Grey bedroom with a corner window over the trees",
+    "Bathroom with a freestanding tub and floor-to-ceiling windows",
+  ],
+  "mid-century-ranch-hefner": [
+    "Living room with a leather lounge chair and an upright piano",
+    "Bright kitchen with wood counters and a dining table",
+    "Bedroom with a wood-panelled headboard wall",
+    "Bathroom with warm tile, a tub and a wide window",
+  ],
+  "warehouse-condo-midtown": [
+    "Loft living room with a steel staircase and tall factory windows",
+    "Kitchen with a dome pendant over a wooden dining table",
+    "Bedroom with exposed concrete beams and dark-framed windows",
+    "Bathroom with a slipper tub against an exposed brick wall",
+  ],
+  "new-build-yukon": [
+    "Living room with white sofas and a glass coffee table",
+    "Kitchen with a white island, stools and a range hood",
+    "Bedroom with a dark wood bed and a writing desk",
+    "Grey bathroom with a vanity and a tiled tub surround",
+  ],
+  "five-bed-new-build-yukon": [
+    "Open living and dining room with dark wood floors",
+    "Large kitchen with two islands in warm wood and stone",
+    "Bedroom with a sculptural pendant light and walk-in closet",
+    "Cream primary bathroom with a double-sided fireplace",
+  ],
+  "updated-cottage-paseo": [
+    "Living room with herringbone floors and a blue velvet sofa",
+    "Kitchen sink set in a sunny bay window",
+    "Simple white bedroom with a copper lamp",
+    "Compact bathroom under a skylight",
+  ],
+  "end-unit-townhome-midtown": [
+    "Living and dining space with a navy shelving wall",
+    "Long white kitchen with a dining end and pendant lights",
+    "Bedroom with plum walls, tall windows and a starburst light",
+    "Bathroom with a freestanding tub beside a glass shower",
+  ],
+  "single-level-brick-edmond": [
+    "Living room with a wood media wall and wide windows",
+    "Traditional kitchen with a large island and three pendants",
+    "Bedroom with wooden blinds and soft evening light",
+    "Bathroom with teal walls, a soaking tub and wood vanities",
+  ],
+};
 
 const listings: Listing[] = [
   {
@@ -60,12 +144,22 @@ const listings: Listing[] = [
     lot: "0.32 acre",
     parking: "3-car garage",
     photos: [
-      { src: homeImages.farmhouse, alt: "White modern farmhouse with a dark metal roof and cedar porch posts" },
-      ...interiors("modern farmhouse"),
+      {
+        src: homeImages.farmhouse,
+        alt: "White modern farmhouse with a dark metal roof and cedar porch posts",
+        room: "Outside",
+      },
+      ...interiors("modern-farmhouse-edmond"),
     ],
     description:
       "Board-and-batten siding, a deep covered porch and an open main floor that runs from the kitchen island to the fireplace. The primary suite sits on the ground level, with three bedrooms and a loft upstairs.",
-    features: ["Ground-floor primary suite", "Covered back patio", "Walk-in pantry", "Upstairs loft", "Mudroom with built-ins"],
+    features: [
+      "Ground-floor primary suite",
+      "Covered back patio",
+      "Walk-in pantry",
+      "Upstairs loft",
+      "Mudroom with built-ins",
+    ],
     map: { x: 66, y: 12 },
     featured: true,
   },
@@ -83,12 +177,22 @@ const listings: Listing[] = [
     lot: "0.16 acre",
     parking: "Detached garage",
     photos: [
-      { src: homeImages.bungalow, alt: "Sage green craftsman bungalow with a wide front porch and brick columns" },
-      ...interiors("craftsman bungalow"),
+      {
+        src: homeImages.bungalow,
+        alt: "Sage green craftsman bungalow with a wide front porch and brick columns",
+        room: "Outside",
+      },
+      ...interiors("craftsman-bungalow-paseo"),
     ],
     description:
       "Original woodwork and built-ins meet updated wiring, plumbing and a reworked kitchen. The wide front porch looks onto a street shaded by mature trees, a short walk from the galleries.",
-    features: ["Original hardwood floors", "Updated kitchen", "Wide front porch", "Fenced back garden", "Detached studio space"],
+    features: [
+      "Original hardwood floors",
+      "Updated kitchen",
+      "Wide front porch",
+      "Fenced back garden",
+      "Detached studio space",
+    ],
     map: { x: 49, y: 47 },
     featured: true,
   },
@@ -106,12 +210,22 @@ const listings: Listing[] = [
     lot: "0.28 acre",
     parking: "3-car garage",
     photos: [
-      { src: homeImages.traditional, alt: "Two-storey red brick home with an arched entry and three-car garage" },
-      ...interiors("traditional brick home"),
+      {
+        src: homeImages.traditional,
+        alt: "Two-storey red brick home with an arched entry and three-car garage",
+        room: "Outside",
+      },
+      ...interiors("traditional-brick-edmond"),
     ],
     description:
       "A formal entry opens to a two-storey living room with a wall of windows. Five bedrooms, a study off the foyer and a bonus room over the garage give this home room to flex.",
-    features: ["Study with French doors", "Bonus room", "Storm shelter", "Sprinkler system", "Covered patio"],
+    features: [
+      "Study with French doors",
+      "Bonus room",
+      "Storm shelter",
+      "Sprinkler system",
+      "Covered patio",
+    ],
     map: { x: 58, y: 18 },
     featured: true,
   },
@@ -129,12 +243,22 @@ const listings: Listing[] = [
     lot: "Townhome lot",
     parking: "2-car garage",
     photos: [
-      { src: homeImages.townhome, alt: "Row of charcoal brick and wood townhomes with rooftop terraces" },
-      ...interiors("urban townhome"),
+      {
+        src: homeImages.townhome,
+        alt: "Row of charcoal brick and wood townhomes with rooftop terraces",
+        room: "Outside",
+      },
+      ...interiors("urban-townhome-midtown"),
     ],
     description:
       "Living space on the second floor, bedrooms above and a rooftop terrace with a skyline view. Restaurants, the streetcar line and downtown offices are all within a few blocks.",
-    features: ["Rooftop terrace", "Skyline views", "Attached garage", "Quartz countertops", "Low-maintenance exterior"],
+    features: [
+      "Rooftop terrace",
+      "Skyline views",
+      "Attached garage",
+      "Quartz countertops",
+      "Low-maintenance exterior",
+    ],
     map: { x: 52, y: 60 },
     featured: true,
   },
@@ -152,12 +276,22 @@ const listings: Listing[] = [
     lot: "0.41 acre",
     parking: "3-car garage",
     photos: [
-      { src: homeImages.lakeside, alt: "Contemporary stone and glass home with a terrace overlooking a lake at sunset" },
-      ...interiors("lakeside contemporary"),
+      {
+        src: homeImages.lakeside,
+        alt: "Contemporary stone and glass home with a terrace overlooking a lake at sunset",
+        room: "Outside",
+      },
+      ...interiors("lakeside-contemporary-hefner"),
     ],
     description:
       "Floor-to-ceiling glass frames the water from nearly every room. A wide back terrace, an outdoor fire feature and a second-floor balcony make the most of the sunset side of the lake.",
-    features: ["Lake views", "Outdoor fire feature", "Second-floor balcony", "Chef's kitchen", "Home office"],
+    features: [
+      "Lake views",
+      "Outdoor fire feature",
+      "Second-floor balcony",
+      "Chef's kitchen",
+      "Home office",
+    ],
     map: { x: 38, y: 33 },
     featured: true,
   },
@@ -175,12 +309,22 @@ const listings: Listing[] = [
     lot: "0.22 acre",
     parking: "2-car garage",
     photos: [
-      { src: homeImages.ranch, alt: "White painted brick ranch home with a wood front door beneath a large tree" },
-      ...interiors("mid-century ranch"),
+      {
+        src: homeImages.ranch,
+        alt: "White painted brick ranch home with a wood front door beneath a large tree",
+        room: "Outside",
+      },
+      ...interiors("mid-century-ranch-hefner"),
     ],
     description:
       "One level, long sightlines and a picture window onto the front garden. The kitchen and both baths have been updated, and the lake trail is a few minutes away by bike.",
-    features: ["Single-level living", "Updated kitchen and baths", "Mature trees", "Large back lawn", "Close to the lake trail"],
+    features: [
+      "Single-level living",
+      "Updated kitchen and baths",
+      "Mature trees",
+      "Large back lawn",
+      "Close to the lake trail",
+    ],
     map: { x: 44, y: 38 },
     featured: true,
   },
@@ -198,12 +342,22 @@ const listings: Listing[] = [
     lot: "Condominium",
     parking: "1 assigned space",
     photos: [
-      { src: homeImages.condo, alt: "Brick warehouse-style condominium building with steel balconies at dusk" },
-      ...interiors("warehouse condo"),
+      {
+        src: homeImages.condo,
+        alt: "Brick warehouse-style condominium building with steel balconies at dusk",
+        room: "Outside",
+      },
+      ...interiors("warehouse-condo-midtown"),
     ],
     description:
       "Exposed brick, tall industrial windows and a private steel balcony. A lock-and-leave home with secured entry, close to dining and the streetcar.",
-    features: ["Exposed brick", "Private balcony", "Secured entry", "In-unit laundry", "Assigned parking"],
+    features: [
+      "Exposed brick",
+      "Private balcony",
+      "Secured entry",
+      "In-unit laundry",
+      "Assigned parking",
+    ],
     map: { x: 56, y: 64 },
     featured: true,
   },
@@ -221,12 +375,22 @@ const listings: Listing[] = [
     lot: "0.18 acre",
     parking: "2-car garage",
     photos: [
-      { src: homeImages.newBuild, alt: "Newly built greige brick and stone single-storey home with a fresh lawn" },
-      ...interiors("new-build home"),
+      {
+        src: homeImages.newBuild,
+        alt: "Newly built greige brick and stone single-storey home with a fresh lawn",
+        room: "Outside",
+      },
+      ...interiors("new-build-yukon"),
     ],
     description:
       "A never-lived-in single-level plan with an open kitchen, a split bedroom layout and a covered patio. The neighborhood trail and pond are at the end of the street.",
-    features: ["Never lived in", "Smart home package", "Covered patio", "Split bedroom plan", "Builder warranty"],
+    features: [
+      "Never lived in",
+      "Smart home package",
+      "Covered patio",
+      "Split bedroom plan",
+      "Builder warranty",
+    ],
     map: { x: 15, y: 58 },
     featured: true,
   },
@@ -244,12 +408,22 @@ const listings: Listing[] = [
     lot: "0.2 acre",
     parking: "3-car garage",
     photos: [
-      { src: homeImages.newBuild, alt: "New single-storey brick and stone home with a two-car garage under an open sky" },
-      ...interiors("five-bedroom new build"),
+      {
+        src: homeImages.newBuild,
+        alt: "New single-storey brick and stone home with a two-car garage under an open sky",
+        room: "Outside",
+      },
+      ...interiors("five-bed-new-build-yukon"),
     ],
     description:
       "Five bedrooms on a single level with a flex room at the front of the house. The kitchen island seats four and opens to the living room and a deep covered patio.",
-    features: ["Flex room", "Oversized island", "3-car garage", "Covered patio", "Builder warranty"],
+    features: [
+      "Flex room",
+      "Oversized island",
+      "3-car garage",
+      "Covered patio",
+      "Builder warranty",
+    ],
     map: { x: 21, y: 64 },
     featured: false,
   },
@@ -267,8 +441,12 @@ const listings: Listing[] = [
     lot: "0.12 acre",
     parking: "Driveway",
     photos: [
-      { src: homeImages.bungalow, alt: "Green craftsman cottage with a covered porch on a tree-lined street" },
-      ...interiors("updated cottage"),
+      {
+        src: homeImages.bungalow,
+        alt: "Green craftsman cottage with a covered porch on a tree-lined street",
+        room: "Outside",
+      },
+      ...interiors("updated-cottage-paseo"),
     ],
     description:
       "A compact, light-filled cottage with refinished floors, a new roof and a kitchen that opens to a brick patio. Two blocks from the district's curved main street.",
@@ -290,12 +468,22 @@ const listings: Listing[] = [
     lot: "Townhome lot",
     parking: "2-car garage",
     photos: [
-      { src: homeImages.townhome, alt: "Contemporary charcoal brick townhomes with wood cladding and street trees" },
-      ...interiors("end-unit townhome"),
+      {
+        src: homeImages.townhome,
+        alt: "Contemporary charcoal brick townhomes with wood cladding and street trees",
+        room: "Outside",
+      },
+      ...interiors("end-unit-townhome-midtown"),
     ],
     description:
       "Windows on three sides, an en-suite bath for every bedroom and a top-floor terrace. Ground-floor flex space works as an office or a guest room.",
-    features: ["End unit", "En-suite baths", "Top-floor terrace", "Ground-floor flex space", "EV-ready garage"],
+    features: [
+      "End unit",
+      "En-suite baths",
+      "Top-floor terrace",
+      "Ground-floor flex space",
+      "EV-ready garage",
+    ],
     map: { x: 49, y: 66 },
     featured: false,
   },
@@ -313,12 +501,22 @@ const listings: Listing[] = [
     lot: "0.26 acre",
     parking: "2-car garage",
     photos: [
-      { src: homeImages.ranch, alt: "Single-storey painted brick home with a picture window and mature tree" },
-      ...interiors("single-level brick home"),
+      {
+        src: homeImages.ranch,
+        alt: "Single-storey painted brick home with a picture window and mature tree",
+        room: "Outside",
+      },
+      ...interiors("single-level-brick-edmond"),
     ],
     description:
       "A well-kept one-storey with a vaulted living room, a sunroom off the kitchen and a backyard that borders a greenbelt.",
-    features: ["Cul-de-sac lot", "Sunroom", "Vaulted ceilings", "Backs to greenbelt", "Storm shelter"],
+    features: [
+      "Cul-de-sac lot",
+      "Sunroom",
+      "Vaulted ceilings",
+      "Backs to greenbelt",
+      "Storm shelter",
+    ],
     map: { x: 70, y: 20 },
     featured: false,
   },

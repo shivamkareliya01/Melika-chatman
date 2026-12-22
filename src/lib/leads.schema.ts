@@ -1,14 +1,13 @@
 import { z } from "zod";
 
+export const RATE_LIMIT_MESSAGE =
+  "Too many requests from this connection. Please try again in a few minutes.";
+
 export const INTENTS = ["buy", "sell", "both"] as const;
 export const DAYS = ["Weekday", "Weekend", "Either"] as const;
 export const TIMES = ["Morning", "Afternoon", "Evening"] as const;
 
-const name = z
-  .string()
-  .trim()
-  .min(2, "Please enter your name")
-  .max(100, "That name is too long");
+const name = z.string().trim().min(2, "Please enter your name").max(100, "That name is too long");
 const email = z
   .string()
   .trim()

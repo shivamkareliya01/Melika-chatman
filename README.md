@@ -1,6 +1,21 @@
-# Screenshot Match
+# Melika Chatman Realty
 
-Implement exactly the screenshot and nothing else
+Real estate website for Melika Chatman (eXp Realty, The Alma Group).
+
+## Settings
+
+Copy `.env.example` to `.env.local` for local work; in production add the same names in Lovable > Secrets.
+
+- `ADMIN_PASSWORD`: opens `/admin`, where enquiries are listed and exported
+- `RESEND_API_KEY`, `LEAD_NOTIFY_TO`, `LEAD_NOTIFY_FROM`: email notice for new enquiries (optional)
+- `SUPABASE_SERVICE_ROLE_KEY`: provided by Lovable; without it local enquiries go to `.data/leads.jsonl`
+
+## Launch checklist
+
+- Fill the bracketed values in `src/lib/site.ts`
+- Replace the sample data in `src/data/` and the pictures in `public/media/`
+- Have the wording on `/privacy` and `/terms` approved
+- Set `launched: true` in `src/lib/site.ts` so search engines index the site
 
 This project was built with [Lovable](https://lovable.dev).
 
