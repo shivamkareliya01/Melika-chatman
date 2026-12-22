@@ -4,6 +4,7 @@ import { MarketCharts } from "@/components/home/MarketCharts";
 import { MarketGlance } from "@/components/home/MarketGlance";
 import { ConsultationCta } from "@/components/site/ConsultationCta";
 import { PageIntro } from "@/components/site/PageIntro";
+import { pageImages } from "@/lib/media";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { site } from "@/lib/site";
 
@@ -29,6 +30,7 @@ function MarketPage() {
     <>
       <PageIntro
         eyebrow="Market"
+        image={pageImages.market}
         title={
           <>
             The {site.city} market, <span className="serif-accent font-normal text-champagne-deep">made simple.</span>

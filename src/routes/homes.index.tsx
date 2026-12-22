@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ListingCard } from "@/components/listings/ListingCard";
 import { ListingMap } from "@/components/listings/ListingMap";
 import { PageIntro } from "@/components/site/PageIntro";
+import { pageImages } from "@/lib/media";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getListings, PROPERTY_TYPES, type PropertyType } from "@/data/listings";
@@ -159,6 +160,7 @@ function HomesPage() {
     <>
       <PageIntro
         eyebrow="Homes"
+        image={pageImages.homes}
         title={
           <>
             Search homes in <span className="serif-accent font-normal text-champagne-deep">{site.city}.</span>

@@ -1,22 +1,19 @@
+import { portraitStandIn } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
-/** Stand-in until a real portrait of Melika is supplied. */
+/** Stand-in picture until a real portrait of Melika is supplied. */
 export function PortraitPlaceholder({ className, compact = false }: { className?: string; compact?: boolean }) {
   return (
-    <div
-      role="img"
-      aria-label="Placeholder for a portrait of Melika Chatman"
-      className={cn(
-        "relative flex items-center justify-center overflow-hidden bg-ivory-deep text-navy",
-        className,
-      )}
-    >
-      <span className={cn("serif-accent leading-none", compact ? "text-2xl" : "text-[7rem] md:text-[9rem]")}>
-        MC
-      </span>
-      {compact ? null : (
-        <span className="sample-tag absolute bottom-5 left-5">Portrait goes here</span>
-      )}
+    <div className={cn("relative overflow-hidden bg-ivory-deep", className)}>
+      <img
+        src={portraitStandIn.src}
+        alt={compact ? "" : portraitStandIn.alt}
+        loading={compact ? "eager" : "lazy"}
+        decoding="async"
+        width={1152}
+        height={1440}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
     </div>
   );
 }

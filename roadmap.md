@@ -13,7 +13,7 @@
 
 ## Waiting on the owner
 - [ ] Confirm the city (built for Oklahoma City, OK)
-- [ ] Melika's portrait photo
+- [ ] Melika's portrait photo (a front-door picture stands in for it now)
 - [ ] Real contact details, social links, license number and legal text for the footer
 - [ ] Verified email domain, to email Melika when an enquiry arrives
 - [ ] Live listings / market data feed to replace the samples

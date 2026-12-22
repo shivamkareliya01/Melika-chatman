@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AreaTile } from "@/components/home/AreaTiles";
 import { ConsultationCta } from "@/components/site/ConsultationCta";
 import { PageIntro } from "@/components/site/PageIntro";
+import { pageImages } from "@/lib/media";
 import { Reveal } from "@/components/site/Reveal";
 import { getListingsByArea } from "@/data/listings";
 import { neighborhoods } from "@/data/neighborhoods";
@@ -29,6 +30,7 @@ function NeighborhoodsPage() {
     <>
       <PageIntro
         eyebrow="Neighborhoods"
+        image={pageImages.neighborhoods}
         title={
           <>
             Find the area <span className="serif-accent font-normal text-champagne-deep">that fits.</span>

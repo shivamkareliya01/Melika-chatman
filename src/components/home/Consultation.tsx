@@ -1,4 +1,5 @@
 import { ConsultationForm } from "@/components/forms/ConsultationForm";
+import { pageImages } from "@/lib/media";
 import { site } from "@/lib/site";
 
 export function Consultation() {
@@ -25,6 +26,17 @@ export function Consultation() {
               ),
             )}
           </ol>
+          <div className="mt-12 aspect-[16/10] overflow-hidden rounded-[20px]">
+            <img
+              src={pageImages.consultation.src}
+              alt={pageImages.consultation.alt}
+              loading="lazy"
+              decoding="async"
+              width={1152}
+              height={1440}
+              className="h-full w-full object-cover"
+            />
+          </div>
         </div>
         <ConsultationForm />
       </div>
