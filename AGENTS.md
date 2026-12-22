@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Sample listings live in `src/data/listings.ts` behind `getListings` / `getListing` / `getListingsByArea`; pages read only through those functions so a live MLS feed can replace the file without touching UI.
+- Site-wide facts and bracketed placeholders live in `src/lib/site.ts`; components read from it rather than hard-coding names or contact details.
+- Enquiry forms post through the `submitLead` server function into the `leads` table (server-side insert only; no public read access).
+- Colors and type come from tokens and utilities in `src/styles.css` (`text-display`, `text-section`, `serif-accent`, `section-y`, `container-site`); no raw color classes in components.

@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as MarketRouteImport } from './routes/market'
+import { Route as HomesIndexRouteImport } from './routes/homes.index'
+import { Route as HomesIdRouteImport } from './routes/homes.$id'
+import { Route as NeighborhoodsIndexRouteImport } from './routes/neighborhoods.index'
+import { Route as NeighborhoodsSlugRouteImport } from './routes/neighborhoods.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketRoute = MarketRouteImport.update({
+  id: '/market',
+  path: '/market',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomesIndexRoute = HomesIndexRouteImport.update({
+  id: '/homes/',
+  path: '/homes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomesIdRoute = HomesIdRouteImport.update({
+  id: '/homes/$id',
+  path: '/homes/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeighborhoodsIndexRoute = NeighborhoodsIndexRouteImport.update({
+  id: '/neighborhoods/',
+  path: '/neighborhoods/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeighborhoodsSlugRoute = NeighborhoodsSlugRouteImport.update({
+  id: '/neighborhoods/$slug',
+  path: '/neighborhoods/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/market': typeof MarketRoute
+  '/homes/$id': typeof HomesIdRoute
+  '/neighborhoods/$slug': typeof NeighborhoodsSlugRoute
+  '/homes/': typeof HomesIndexRoute
+  '/neighborhoods/': typeof NeighborhoodsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/market': typeof MarketRoute
+  '/homes/$id': typeof HomesIdRoute
+  '/neighborhoods/$slug': typeof NeighborhoodsSlugRoute
+  '/homes': typeof HomesIndexRoute
+  '/neighborhoods': typeof NeighborhoodsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/market': typeof MarketRoute
+  '/homes/$id': typeof HomesIdRoute
+  '/neighborhoods/$slug': typeof NeighborhoodsSlugRoute
+  '/homes/': typeof HomesIndexRoute
+  '/neighborhoods/': typeof NeighborhoodsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/market'
+    | '/homes/$id'
+    | '/neighborhoods/$slug'
+    | '/homes/'
+    | '/neighborhoods/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/market'
+    | '/homes/$id'
+    | '/neighborhoods/$slug'
+    | '/homes'
+    | '/neighborhoods'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/market'
+    | '/homes/$id'
+    | '/neighborhoods/$slug'
+    | '/homes/'
+    | '/neighborhoods/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  MarketRoute: typeof MarketRoute
+  HomesIdRoute: typeof HomesIdRoute
+  NeighborhoodsSlugRoute: typeof NeighborhoodsSlugRoute
+  HomesIndexRoute: typeof HomesIndexRoute
+  NeighborhoodsIndexRoute: typeof NeighborhoodsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/market': {
+      id: '/market'
+      path: '/market'
+      fullPath: '/market'
+      preLoaderRoute: typeof MarketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/homes/': {
+      id: '/homes/'
+      path: '/homes'
+      fullPath: '/homes/'
+      preLoaderRoute: typeof HomesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/homes/$id': {
+      id: '/homes/$id'
+      path: '/homes/$id'
+      fullPath: '/homes/$id'
+      preLoaderRoute: typeof HomesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neighborhoods/': {
+      id: '/neighborhoods/'
+      path: '/neighborhoods'
+      fullPath: '/neighborhoods/'
+      preLoaderRoute: typeof NeighborhoodsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/neighborhoods/$slug': {
+      id: '/neighborhoods/$slug'
+      path: '/neighborhoods/$slug'
+      fullPath: '/neighborhoods/$slug'
+      preLoaderRoute: typeof NeighborhoodsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  MarketRoute: MarketRoute,
+  HomesIdRoute: HomesIdRoute,
+  NeighborhoodsSlugRoute: NeighborhoodsSlugRoute,
+  HomesIndexRoute: HomesIndexRoute,
+  NeighborhoodsIndexRoute: NeighborhoodsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

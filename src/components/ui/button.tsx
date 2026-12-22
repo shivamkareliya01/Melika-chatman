@@ -5,27 +5,29 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[0.9375rem] font-semibold tracking-tight cursor-pointer transition-[background-color,color,border-color,box-shadow,transform] duration-300 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-champagne-deep disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-        outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
+        default: "bg-primary text-primary-foreground hover:bg-navy-soft hover:shadow-lift",
+        light: "bg-background text-foreground hover:bg-ivory hover:shadow-lift",
+        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        outline: "border border-input bg-background text-foreground hover:border-foreground",
+        "outline-light":
+          "border border-navy-foreground/35 bg-transparent text-navy-foreground hover:border-navy-foreground hover:bg-navy-foreground/10",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-ivory-deep",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        xs: "h-6 gap-1 rounded-md px-2 text-xs [&_svg]:size-3",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8",
-        icon: "h-9 w-9",
+        default: "h-11 px-6",
+        xs: "h-7 gap-1 px-3 text-xs [&_svg]:size-3",
+        sm: "h-9 px-4 text-sm",
+        lg: "h-13 px-8 text-base",
+        icon: "h-11 w-11",
         "icon-xs": "h-6 w-6 [&_svg]:size-3",
-        "icon-sm": "h-8 w-8",
-        "icon-lg": "h-10 w-10",
+        "icon-sm": "h-9 w-9",
+        "icon-lg": "h-13 w-13 [&_svg]:size-5",
       },
     },
     defaultVariants: {
